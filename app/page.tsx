@@ -1,0 +1,21 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Asterisk } from 'lucide-react'
+import { Navigation } from '@/components/portfolio/navigation'
+import { DisciplineGrid, Footer, ProjectCard, SectionLabel, TextLink } from '@/components/portfolio/shared'
+import { Reveal } from '@/components/portfolio/reveal'
+import { getProjects } from '@/lib/cms'
+
+export default async function Home() {
+  const projects = await getProjects()
+  return <main id="top"><Navigation/>
+    <section className="hero"><div className="hero-topline"><span>INDEPENDENT CREATIVE PRACTICE</span><span>DESIGN + TECHNOLOGY + STRATEGY</span><span>INDEPENDENT / WORKING EVERYWHERE <ArrowDownRight size={14}/></span></div>
+      <div className="hero-main"><div className="hero-copy"><div className="hero-eyebrow"><span className="status-dot"/> HELLO, I&apos;M AHMED JANNY DAUD</div><h1>IDEAS<span className="orange">.</span><br/>INTO<br/><span className="outline-text">IMPACT</span><span className="orange">.</span></h1><div className="hero-description"><p>A multidisciplinary creative turning ideas into meaningful brands, digital products and experiences.</p><Link href="#work" className="circle-link" aria-label="Explore selected work"><ArrowDown size={24}/></Link></div></div>
+      <div className="hero-art"><Image src="/images/portfolio-art.png" alt="Abstract deep teal sculptural form with an orange accent" fill priority sizes="(max-width: 800px) 100vw, 45vw" className="hero-image"/><div className="art-caption"><span>THINK BIG.<br/>MAKE IT REAL.</span><Asterisk size={27}/></div><span className="art-index">A CREATIVE PRACTICE<br/>WITHOUT THE BOX. © 2026</span></div></div>
+      <div className="hero-bottom"><span>DESIGNING IDEAS. BUILDING EXPERIENCES. SHAPING BRANDS.</span><Link href="#disciplines">EXPLORE THE DISCIPLINES <ArrowDownRight size={16}/></Link></div>
+    </section>
+    <section className="work-section section-pad" id="work"><Reveal><SectionLabel number="(01 — SELECTED WORK)">A SELECTION OF WHAT I DO</SectionLabel><div className="section-heading"><h2>GOOD WORK.<br/><span>REAL IMPACT.</span></h2><div><p>Different challenges. Different disciplines. One shared ambition: make something that matters.</p><span className="little-label">A SELECTION OF PROJECTS ↓</span></div></div></Reveal><div className="project-grid">{projects.filter(p => p.featured).map((project, index) => <Reveal key={project.slug}><ProjectCard project={project} index={index}/></Reveal>)}</div><div className="work-end"><span>MORE IDEAS, MORE POSSIBILITIES.</span><a href="#disciplines">EXPLORE WHAT I DO <ArrowDownRight size={17}/></a></div></section>
+    <section id="disciplines" className="disciplines-section section-pad"><Reveal><SectionLabel number="(02 — FOUR PERSPECTIVES)">ONE MIND. MANY WAYS TO MAKE.</SectionLabel><div className="section-heading discipline-heading"><h2>NOT ONE<br/><span>THING.</span></h2><p>Creative thinking doesn&apos;t fit neatly into a box. Explore the four sides of what I do.</p></div></Reveal><DisciplineGrid/></section>
+    <section id="about" className="about-section section-pad"><div className="about-left"><SectionLabel number="(03 — ABOUT)">THE PERSON BEHIND THE WORK</SectionLabel><h2>CURIOUS<br/>BY <span>DESIGN.</span></h2><div className="about-symbol">j<span>.</span></div></div><div className="about-right"><span className="little-label">A LITTLE ABOUT ME</span><h3>Creative by nature.<br/>Multidisciplinary by choice.</h3><p>I&apos;m Ahmed Janny Daud, a multidisciplinary creative working where design, technology and strategy meet. From shaping a brand&apos;s first impression to building the product behind it, I bring ideas to life with intention.</p><p>My work spans branding, UI/UX, software engineering, digital strategy and creative direction. Different tools, same goal: make the complex feel clear and the meaningful feel unforgettable.</p><TextLink href="/#contact">A little more conversation</TextLink><div className="stats"><div><strong>6+</strong><span>YEARS OF<br/>EXPERIENCE*</span></div><div><strong>20+</strong><span>CLIENTS<br/>WORKED WITH*</span></div><div><strong>15+</strong><span>BRANDS BUILT<br/>FROM SCRATCH*</span></div></div><small>* EDITABLE PLACEHOLDER FIGURES</small></div></section><Footer/>
+  </main>
+}
